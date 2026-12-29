@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StatsWall — 97 Live Projects, Counted in Tiles | The Road to 100</title>
+<meta name="description" content="Project #97 of Siddhesh Mahadik's road to 100: a mosaic data wall where every tile is one live project — 97 filled, 3 ghost tiles waiting for the finale, category shares, capability eras and a pace lab.">
+<meta property="og:title" content="StatsWall — 97 live projects, counted in tiles">
+<meta property="og:description" content="One tile, one live project. 97 grouted in, 3 ghost tiles to go — Century waits at exactly #100.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f3ead9'/%3E%3Crect x='6' y='6' width='16' height='16' fill='%231d4e89'/%3E%3Crect x='24' y='6' width='16' height='16' fill='%23c7512c'/%3E%3Crect x='42' y='6' width='16' height='16' fill='%23e9a13b'/%3E%3Crect x='6' y='24' width='16' height='16' fill='%232e7d5b'/%3E%3Crect x='24' y='24' width='16' height='16' fill='%231d4e89'/%3E%3Crect x='42' y='24' width='16' height='16' fill='none' stroke='%239a8f7a' stroke-dasharray='4 3'/%3E%3Crect x='6' y='42' width='16' height='16' fill='%23c7512c'/%3E%3Crect x='24' y='42' width='16' height='16' fill='%23e9a13b'/%3E%3Crect x='42' y='42' width='16' height='16' fill='none' stroke='%239a8f7a' stroke-dasharray='4 3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="StatsWall home"><span class="brand-tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></span> StatsWall</a>
+  <nav aria-label="Sections">
+    <a href="#wall">The Wall</a><a href="#eras">Eras</a><a href="#pace">Pace Lab</a>
+  </nav>
+  <span class="top-chip">FINALE DAY · #97</span>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">PROJECT #97 · 30 DECEMBER 2026 · FINALE, TILE BY TILE</p>
+      <h1>Ninety-seven projects.<br><em>Count them in tiles.</em></h1>
+      <p class="lede">Every tile on this wall is one real, live, clickable project from Siddhesh Mahadik's December run. Ninety-seven are grouted in. Three ghost tiles are still empty — #98, #99, and Century at exactly #100, later today.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#wall">Touch the wall ↓</a>
+        <button class="btn btn-ghost" id="copyBtn" type="button">Copy the stats</button>
+      </div>
+      <p class="honest">Counts are the real portfolio totals as of this build — including StatsWall itself in Learn &amp; Create. No visitor counters, no invented numbers.</p>
+    </div>
+    <div class="hero-number" aria-label="97 of 100 projects live">
+      <div class="big-num"><span id="bigCount">97</span><small>/ 100</small></div>
+      <div class="mini-wall" id="miniWall" aria-hidden="true"></div>
+      <p class="hero-note"><b>3 tiles to go.</b> The wall finishes itself today.</p>
+    </div>
+  </section>
+
+  <section class="records" aria-label="Run records">
+    <div class="record"><b data-count="14">14</b><span>days, 17–30 Dec</span></div>
+    <div class="record"><b data-count="10">10</b><span>builds in one day — 22 Dec</span></div>
+    <div class="record"><b data-count="6">6</b><span>project categories</span></div>
+    <div class="record"><b data-count="3">3</b><span>ghost tiles remaining</span></div>
+  </section>
+
+  <section id="wall" class="panel">
+    <div class="panel-head">
+      <h2>The wall <span>— one tile, one live project</span></h2>
+      <p>Tap a category to light up its tiles. The three dashed tiles at the end are not decoration: they are today's remaining builds.</p>
+    </div>
+    <div class="cat-row" id="catRow" role="group" aria-label="Highlight a category"></div>
+    <div class="wall-wrap">
+      <div class="wall" id="wallGrid" role="img" aria-label="Waffle chart of 100 tiles: 97 filled by category, 3 ghost tiles for projects 98, 99 and 100"></div>
+      <aside class="wall-readout" id="readout" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section id="eras" class="panel">
+    <div class="panel-head">
+      <h2>Seven eras <span>— each day learned a new trick</span></h2>
+      <p>The run was a ladder, not a pile: every era added a capability the previous one didn't have.</p>
+    </div>
+    <ol class="eras" id="eraList"></ol>
+  </section>
+
+  <section id="pace" class="panel pace">
+    <div class="panel-head">
+      <h2>Pace lab <span>— what does shipping daily actually buy?</span></h2>
+      <p>Drag the sliders. Starting from today's 97, this projects when a bigger target lands at a steady daily pace.</p>
+    </div>
+    <div class="pace-grid">
+      <div class="pace-controls">
+        <label>Target projects <output id="targetOut">200</output>
+          <input type="range" id="targetRange" min="100" max="300" step="10" value="200">
+        </label>
+        <label>Builds per day <output id="rateOut">3</output>
+          <input type="range" id="rateRange" min="1" max="10" step="1" value="3">
+        </label>
+        <div class="pace-verdict" id="paceVerdict" aria-live="polite"></div>
+      </div>
+      <div class="pace-chart" id="paceChart" aria-label="Projected cumulative projects by week"></div>
+    </div>
+  </section>
+
+  <section class="finale-note">
+    <h2>The last three tiles</h2>
+    <p><b>#98</b> and <b>#99</b> are still unwritten. <b>#100 — Century</b> — closes the wall today, exactly on the number, no #101. When it lands, this page's ghost tiles become history.</p>
+    <a class="btn btn-solid" href="https://siddhesh3586.github.io/" target="_blank" rel="noopener">See all 97 on the portfolio →</a>
+  </section>
+</main>
+
+<footer>
+  <span>StatsWall · Project #97 of 100 · Built 30 Dec 2026</span>
+  <span>One tile = one live project · Counts include this page</span>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="gsap-enhance.js" defer></script>
+</body>
+</html>
